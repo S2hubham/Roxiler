@@ -1,0 +1,82 @@
+openapi: 3.0.3
+info:
+  title: Store Ratings API
+  version: "1.0.0"
+servers:
+  - url: /api/v1
+paths:
+  /auth/register:
+    post:
+      summary: Register normal user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name: { type: string }
+                email: { type: string, format: email }
+                password: { type: string }
+                address: { type: string }
+      responses:
+        '201':
+          description: User created
+  /auth/login:
+    post:
+      summary: Login
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email: { type: string }
+                password: { type: string }
+      responses:
+        '200': { description: OK }
+  /stores:
+    get:
+      summary: List stores
+      parameters:
+        - in: query
+          name: q
+          schema: { type: string }
+        - in: query
+          name: address
+          schema: { type: string }
+      responses:
+        '200': { description: OK }
+  /stores/{id}/rating:
+    post:
+      summary: Create or update rating for store
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                rating: { type: integer, minimum: 1, maximum: 5 }
+                comment: { type: string }
+      responses:
+        '200': { description: Rating upserted }
+  /admin/stats:
+    get:
+      summary: Admin stats
+      responses:
+        '200': { description: OK }
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+security:
+  - bearerAuth: []
