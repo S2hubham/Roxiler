@@ -11,23 +11,23 @@ module.exports = (sequelize, DataTypes) => {
     }
     User.init(
         {
-        id: {
-            type: DataTypes.UUID,
-            defaultValue: DataTypes.UUIDV4,
-            primaryKey: true
-        },
-        name: { type: DataTypes.STRING(60), allowNull: false },
-        email: { type: DataTypes.STRING(255), allowNull: false, unique: true },
-        passwordHash: { type: DataTypes.STRING(255), allowNull: false },
-        address: { type: DataTypes.STRING(400), allowNull: true },
-        role: { type: DataTypes.ENUM('admin', 'user', 'owner'), allowNull: false, defaultValue: 'user' }
+            id: {
+                type: DataTypes.UUID,
+                defaultValue: DataTypes.UUIDV4,
+                primaryKey: true
+            },
+            name: { type: DataTypes.STRING(60), allowNull: false },
+            email: { type: DataTypes.STRING(255), allowNull: false, unique: true },
+            passwordHash: { type: DataTypes.STRING(255), allowNull: false },
+            address: { type: DataTypes.STRING(400), allowNull: true },
+            role: { type: DataTypes.ENUM('admin', 'user', 'owner'), allowNull: false, defaultValue: 'user' }
         },
         {
-        sequelize,
-        modelName: 'User',
-        tableName: 'Users',
-        underscored: true,
-        timestamps: true
+            sequelize,
+            modelName: 'User',
+            tableName: 'Users',
+            underscored: true,
+            timestamps: true
         }
     );
     return User;
